@@ -1,0 +1,316 @@
+/* =====================================================
+   أنماط الترقيم والبحث والتحسينات
+   Pagination, Search, and Enhancement Styles
+   ===================================================== */
+
+/* الترقيم */
+.pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+}
+
+.pagination-info {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pagination-btn {
+    min-width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.pagination-btn.active {
+    background: var(--gradient-primary);
+    border-color: var(--primary);
+    font-weight: 600;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-dots {
+    padding: 0 5px;
+    color: var(--text-muted);
+}
+
+/* إجراءات جماعية */
+.bulk-actions {
+    display: none;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+}
+
+.bulk-actions.show {
+    display: flex;
+}
+
+.bulk-actions .selected-count {
+    font-weight: 600;
+}
+
+.bulk-actions .btn {
+    padding: 6px 15px;
+    font-size: 0.85rem;
+}
+
+/* رسائل Toast */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    padding: 15px 25px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 3000;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast.toast-success {
+    border-right: 4px solid var(--success);
+}
+
+.toast.toast-success i {
+    color: var(--success);
+}
+
+.toast.toast-error {
+    border-right: 4px solid var(--danger);
+}
+
+.toast.toast-error i {
+    color: var(--danger);
+}
+
+/* عداد النتائج */
+.results-counter {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 8px 15px;
+    background: var(--bg-glass);
+    border-radius: var(--border-radius-full);
+}
+
+/* تحسين اختيار الصفوف */
+.data-table .select-row,
+.data-table .select-all {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+/* تظليل الصف المحدد */
+.data-table tr:has(.select-row:checked) {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+/* تنسيق زر التصدير */
+.export-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.export-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.export-btn:hover::after {
+    width: 200%;
+    height: 200%;
+}
+
+/* تحسين البحث المتقدم */
+.advanced-search {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.advanced-search.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.advanced-search .search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+/* تحسين التنبيهات */
+.alert {
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeIn 0.3s ease;
+    transition: opacity 0.3s ease;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #6ee7b7;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #fcd34d;
+}
+
+.alert-info {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #93c5fd;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* تحسين الفلاتر */
+.filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 20px;
+    background: var(--bg-tertiary);
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+}
+
+.filters-bar .form-control {
+    max-width: 200px;
+}
+
+.filters-bar .btn-clear {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* شريط تقدم حسن */
+.progress-bar {
+    height: 8px;
+    background: var(--bg-glass);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+}
+
+.progress-bar .progress {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--border-radius-full);
+    transition: width 0.5s ease;
+}
+
+/* تحسين الـ Loading */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 15, 35, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Badge للعداد */
+.badge-secondary {
+    background: var(--bg-glass);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}

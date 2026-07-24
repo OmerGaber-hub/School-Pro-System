@@ -1,0 +1,8 @@
+اسم المستخدم : admin
+كلمة المرور: admin123
+
+شغل XAMPP 
+ (MySQL+ Apache)
+
+ثم افتح المتصفح وادخل للرابط
+http://localhost/SchoolSystem/login.php
